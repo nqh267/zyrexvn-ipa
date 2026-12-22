@@ -1,0 +1,18 @@
+{
+  "capabilities": [
+    {"key": "DeviceSupportsAppleIntelligence", "name": "Apple Intelligence", "category": "eligibility", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsBootChime", "name": "Boot Chime", "category": "system", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsAlwaysOnDisplay", "name": "Always On Display", "category": "display", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsAODVibrancy", "name": "AOD Vibrancy", "category": "display", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsCrashDetection", "name": "Crash Detection", "category": "hardware", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsActionButton", "name": "Action Button", "category": "hardware", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsCameraCaptureButton", "name": "Camera Button", "category": "hardware", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsStageManager", "name": "Stage Manager", "category": "display", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsApplePencil", "name": "Apple Pencil", "category": "hardware", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsChargingLimit", "name": "Charge Limit", "category": "hardware", "valueType": "bool", "enabledValue": "true"},
+    {"key": "DeviceSupportsSIMLock", "name": "Disable Region Lock", "category": "system", "valueType": "bool", "enabledValue": "false"},
+    {"key": "DeviceSubtype", "name": "Device Subtype", "category": "hardware", "valueType": "int", "enabledValue": "1"},
+    {"key": "UserDeviceName", "name": "Custom Device Name", "category": "system", "valueType": "string", "enabledValue": "iPhone"},
+    {"key": "ArtworkTraits", "name": "Device Artwork", "category": "internal", "valueType": "string", "enabledValue": ""}
+  ]
+}

@@ -1,0 +1,100 @@
+name: Build ZyrexVN Non-JB IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack sources (if uploaded as zip)
+        run: |
+          set -e
+          if [ ! -d Sources ]; then
+            ZIP=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+            if [ -n "$ZIP" ]; then
+              echo "Unzipping $ZIP"
+              unzip -q -o "$ZIP"
+            fi
+          fi
+          ls -la
+          test -d Sources
+          test -f project.yml
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ZyrexVN.xcodeproj \
+            -scheme SONIC \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build 2>&1 | tee build.log
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP_DIR=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "APP: $APP_DIR"
+          test -d "$APP_DIR"
+          rm -rf Payload ZyrexVN-NonJB.ipa
+          mkdir -p Payload
+          cp -R "$APP_DIR" Payload/
+          APP_NAME=$(basename "$APP_DIR")
+          BIN=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "Payload/$APP_NAME/Info.plist")
+          echo "Binary: $BIN"
+          test -f "Payload/$APP_NAME/$BIN"
+          test -f "Payload/$APP_NAME/OfflinePatches/manifest.json"
+          if ! command -v ldid >/dev/null 2>&1; then brew install ldid || true; fi
+          if command -v ldid >/dev/null 2>&1; then
+            ldid -Sentitlements.plist "Payload/$APP_NAME/$BIN"
+          else
+            codesign --force --sign - --entitlements entitlements.plist "Payload/$APP_NAME/$BIN"
+          fi
+          zip -qry ZyrexVN-NonJB.ipa Payload
+          ls -la ZyrexVN-NonJB.ipa
+          unzip -l ZyrexVN-NonJB.ipa | head -n 40
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZyrexVN-NonJB-ipa
+          path: ZyrexVN-NonJB.ipa
+          if-no-files-found: error
+
+      - name: Publish Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="ipa-$(date +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" ZyrexVN-NonJB.ipa --title "ZyrexVN Non-JB IPA ($TAG)" --notes "Bản build tự động từ source. Tải file ZyrexVN-NonJB.ipa bên dưới để cài bằng TrollStore hoặc sideload." --latest
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: warn

@@ -1,0 +1,74 @@
+name: ZyrexVN
+options:
+  bundleIdPrefix: com.zyrexvn
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+    ENABLE_BITCODE: NO
+    ONLY_ACTIVE_ARCH: NO
+
+targets:
+  SONIC:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+      - path: Resources
+        type: group
+        excludes:
+          - "Info.plist"
+          - "OfflinePatches"
+          - "Data"
+          - "en.lproj"
+          - "vi.lproj"
+          - "zh-Hans.lproj"
+      - path: Resources/OfflinePatches
+        type: folder
+        buildPhase: resources
+      - path: Resources/Data
+        type: folder
+        buildPhase: resources
+      - path: Resources/en.lproj
+        type: folder
+        buildPhase: resources
+      - path: Resources/vi.lproj
+        type: folder
+        buildPhase: resources
+      - path: Resources/zh-Hans.lproj
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: SONIC
+        PRODUCT_BUNDLE_IDENTIFIER: com.apple.mobile.MobileHouseArrest
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: entitlements.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: "9"
+        ARCHS: arm64
+        VALIDATE_PRODUCT: NO
+
+schemes:
+  SONIC:
+    build:
+      targets:
+        SONIC: all
+    run:
+      config: Release
+    archive:
+      config: Release

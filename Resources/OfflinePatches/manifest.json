@@ -1,0 +1,119 @@
+{
+  "version": 3,
+  "mode": "bundled-copy-and-zyrex-inline-catalog",
+  "autoImported": false,
+  "files": [
+    {
+      "id": "26",
+      "name": "AIMLOCK VIP",
+      "file": "AIMLOCK_VIP.745cc337.3105",
+      "bytes": 47864,
+      "sha256": "89230c7b6630d2a72a41a63db0014cbc248c0ea7a9053382c0a5deea0e1b57cc"
+    },
+    {
+      "id": "27",
+      "name": "AIM DRAG",
+      "file": "AIM_DRAG.cdff3f98.3105",
+      "bytes": 47865,
+      "sha256": "28e512d178b2520e0e261a5727dfdfc52ba4b52db4a19f57b9c54a93e5864e09"
+    },
+    {
+      "id": "28",
+      "name": "AIM DRAG ANTENA",
+      "file": "AIM_DRAG_ANTENA.cf533ebd.3105",
+      "bytes": 47868,
+      "sha256": "4fb4839f298ddc77eb120760ebf97a336f10fae5cc8b0f4e1ef4cacc39a1d5fb"
+    },
+    {
+      "id": "29",
+      "name": "AIMLOCK  VIP ANTENA",
+      "file": "AIMLOCK__VIP_ANTENA.9bb50e1b.3105",
+      "bytes": 47871,
+      "sha256": "1f88f85561b7bca507c1b612ad33c5ed31e414d1322a6a66eb712fe0321e0a16"
+    },
+    {
+      "id": "30",
+      "name": "AIM MAGIC",
+      "file": "AIM_MAGIC.d91d0576.3105",
+      "bytes": 47862,
+      "sha256": "e41aeb99441e51d619edc0de1d6374b4a602c895e1cf4683961aa4d033f09115"
+    },
+    {
+      "id": "31",
+      "name": "MAGIC ANTENA",
+      "file": "MAGIC_ANTENA.9a78a9cb.3105",
+      "bytes": 47869,
+      "sha256": "e84d94b00c4f5a0cd296a2fac0d76d7b3c4622fe8f6b15fecaf2726411174402"
+    },
+    {
+      "id": "32",
+      "name": "AIM BỤNG",
+      "file": "AIM_B_NG.ef1a9bfb.3105",
+      "bytes": 47873,
+      "sha256": "3b2ba907538a0ff5e5a306b46b3070f64103a311bd55bf843c3be928f764161f"
+    },
+    {
+      "id": "33",
+      "name": "AIM BỤNG ANTENA",
+      "file": "AIM_B_NG_ANTENA.e973c325.3105",
+      "bytes": 47889,
+      "sha256": "46cb6928742056647041dada5924e0494972fa3bf1ad3960136d585753cd617e"
+    },
+    {
+      "id": "34",
+      "name": "AIM CU VIP",
+      "file": "AIM_CU_VIP.dceba21a.3105",
+      "bytes": 47863,
+      "sha256": "f45bb378e1d1663ace27698f22d3aefc7d6d28474f9e7d47286b7a22601b1530"
+    },
+    {
+      "id": "35",
+      "name": "CÂN CHECK VIP",
+      "file": "C_N_CHECK_VIP.a52e1b07.3105",
+      "bytes": 47875,
+      "sha256": "1d3c024b1d6eed680172c8d37713cb6294e524fbc40ac0978d3af197b4b592d1"
+    },
+    {
+      "id": "36",
+      "name": "AIM CU - MAGIC",
+      "file": "AIM_CU_-_MAGIC.faffcf4a.3105",
+      "bytes": 47871,
+      "sha256": "66c3ea6d05ea753b035d80252e8935ed2991fbdae090a12f37fab1e58e419af9"
+    },
+    {
+      "id": "38",
+      "name": "ĐỊNH VỊ SÚNG VENOM",
+      "file": "NH_V__S_NG_VENOM.e034581f.3105",
+      "bytes": 1785648,
+      "sha256": "307824a0e0d7e58e5f80ec3d5a9d4d30b61db8b7527d3353cd35d31a126cdc26"
+    },
+    {
+      "id": "39",
+      "name": "ĐỊNH VỊ SÚNG - TRANG PHỤC",
+      "file": "NH_V__S_NG_-_TRANG_PH_C.887a29c4.3105",
+      "bytes": 1785684,
+      "sha256": "72cb1669c04a5401413c3476c01a27bf6932e2ecd47899898d1eb43d08c93945"
+    },
+    {
+      "id": "40",
+      "name": "ĐỊNH VỊ 7 MÀU",
+      "file": "NH_V__7_M_U.c13e6e8a.3105",
+      "bytes": 386794,
+      "sha256": "12b75cd774a72209eac3795a3cd33689fe79b8c9d1306eea2e9f23bbdb4e80ed"
+    },
+    {
+      "id": "41",
+      "name": "ĐỊNH VỊ VENOM",
+      "file": "NH_V__VENOM.5f039086.3105",
+      "bytes": 386812,
+      "sha256": "b5e2693e0cbd2fbc33ab9b9a35be8938b020cf77749b2eafc3229f513fcee2ec"
+    },
+    {
+      "id": "42",
+      "name": "ĐỊNH VỊ ĐỎ VVIEENF VÀNG",
+      "file": "NH_V____VVIEENF_V_NG.78138f2d.3105",
+      "bytes": 386830,
+      "sha256": "2293d9a04ced7d73636abe69ced61a655a6835f895eea3fd01f86756f720d2eb"
+    }
+  ]
+}
